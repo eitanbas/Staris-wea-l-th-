@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>20,000 + 40,000 מדרגות לעושר</title>
+<style>
+:root{--bg:#101426;--panel:#1b2340;--gold:#ffd166;--mint:#6ee7b7;--text:#f7f8ff;--muted:#aab3d0;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#33406c 0,#171d35 42%,#0c1020 100%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-weight:900;font-size:clamp(20px,5vw,30px)}.pill{background:#293456;border:1px solid #46527b;border-radius:999px;padding:8px 12px;color:var(--gold);font-weight:bold}
+h1{font-size:clamp(26px,7vw,42px);margin:18px 0 5px;text-align:center}.sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat,.panel{background:linear-gradient(145deg,#222c4e,#171e37);border:1px solid #39466f;border-radius:18px;padding:13px;box-shadow:0 8px 24px #0003}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:clamp(18px,4.7vw,25px);margin-top:5px;color:var(--gold)}
+.progressbox{margin:14px 0;background:#202949;border-radius:14px;padding:12px}.progressline{height:12px;background:#0d1428;border-radius:99px;overflow:hidden;margin-top:8px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#6ee7b7,#ffd166);transition:width .25s}
+.stairarea{height:240px;position:relative;overflow:hidden;border-radius:20px;margin:14px 0;background:linear-gradient(#283a64,#1b294b 60%,#17213b);border:1px solid #43527f}.sun{position:absolute;top:18px;left:24px;width:54px;height:54px;border-radius:50%;background:#ffd166;box-shadow:0 0 45px #ffd16688}.stairs{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:85%;height:175px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}.step{height:10px;background:linear-gradient(90deg,#8b9bc4,#d3dcf6,#7184b4);border:1px solid #e8edff66;border-radius:3px;width:var(--w);margin-top:1px;box-shadow:0 3px 0 #34446e}.avatar{position:absolute;bottom:24px;right:calc(50% - 25px);font-size:36px;filter:drop-shadow(0 4px 3px #0008);transition:bottom .3s}
+.leveltitle{font-size:21px;font-weight:900;margin-bottom:5px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.job{display:flex;align-items:center;gap:12px;margin:12px 0}.jobicon{font-size:38px;background:#303d64;border-radius:14px;padding:8px}.jobtext{flex:1}.jobtext b{font-size:18px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.btn{border:0;border-radius:13px;padding:14px 10px;font-size:16px;font-weight:800;color:#11172a;background:var(--gold);cursor:pointer;box-shadow:0 4px 0 #b98932}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b98932}.btn.secondary{background:#6ee7b7;box-shadow:0 4px 0 #329b77}.btn.blue{background:#9bb8ff;box-shadow:0 4px 0 #617dbd}.btn.dark{background:#39466f;color:white;box-shadow:0 4px 0 #222d50}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.panel{margin-top:12px}.panel h3{margin:0 0 8px}.investgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini{background:#293456;border:1px solid #43527b;border-radius:13px;padding:11px}.mini b{display:block;margin-bottom:4px}.mini button{margin-top:8px;width:100%;border:0;border-radius:9px;padding:9px;background:#9bb8ff;font-weight:bold;color:#10172d}.mini button.sell{background:#6ee7b7;color:#10251e}.mini button:disabled{opacity:.4;cursor:not-allowed}.notice{min-height:24px;margin-top:10px;color:var(--mint);font-weight:bold;text-align:center}.footer{text-align:center;color:#7f8bad;font-size:12px;margin-top:18px}.modal{position:fixed;inset:0;background:#080c18dd;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.show{display:flex}.modalbox{max-width:440px;width:100%;background:#202949;border:1px solid #6575a8;border-radius:22px;padding:24px;text-align:center}.modalbox h2{color:var(--gold)}
+@media(max-width:420px){.stats{gap:6px}.stat{padding:10px}.actions{gap:7px}.btn{font-size:14px;padding:13px 7px}}
+</style></head>
+<body>
+<main class="wrap" id="gameApp">
+<div class="top"><div class="logo">🏆 20,000 + 40,000 מדרגות לעושר</div><div style="display:flex;gap:7px;align-items:center"><button class="btn dark" style="padding:8px 10px;font-size:12px" onclick="openCreator()">🔒 יוצר</button><div class="pill" id="playerIdentity">💾 שמירה במכשיר</div></div></div>
+<h1>הדרך לפסגה מתחילה כאן!</h1><p class="sub">מתחילים מאפס, עובדים קשה, חוסכים ומטפסים עד הסוף.</p>
+<section class="stats"><div class="stat"><small>💵 כסף זמין</small><strong id="cash">₪0</strong></div><div class="stat"><small>🏦 חסכונות</small><strong id="savings">₪0</strong></div><div class="stat"><small>🪜 מדרגה</small><strong id="level">1 / 20,000</strong></div></section>
+<div class="progressbox"><div style="display:flex;justify-content:space-between;gap:8px"><b>ההתקדמות שלך</b><span id="percent">0.1%</span></div><div class="progressline"><div class="progressfill" id="progress"></div></div></div>
+<div class="stairarea"><div class="sun"></div><div class="stairs" id="stairs"></div><div class="avatar" id="avatar">🧑‍💼</div></div>
+<section class="panel"><div class="leveltitle" id="levelName">מדרגה 1 – מתחילים בקטן</div><div class="muted" id="goal">היעד: להרוויח כסף כדי לעלות למדרגה הבאה.</div>
+<div class="job"><div class="jobicon" id="jobIcon">🧹</div><div class="jobtext"><b id="jobName">עוזר ניקיון</b><div class="muted" id="jobDesc">עבודה ראשונה בדרך להצלחה.</div></div></div>
+<div class="muted" id="costText">צריך ₪20 כדי לעלות למדרגה הבאה.</div>
+<div class="actions"><button class="btn secondary" id="workBtn" onclick="work()">💼 לעבוד ולהרוויח</button><button class="btn" id="climbBtn" onclick="climb()">🪜 לעלות מדרגה</button></div><button class="btn dark" id="autoClimbBtn" style="width:100%;margin-top:10px" onclick="toggleAutoClimb()">🤖 הפעל עלייה אוטומטית</button><div class="muted" id="autoClimbInfo" style="margin-top:6px">כבוי – אתה בוחר מתי לעלות מדרגה.</div><div class="notice" id="notice" aria-live="polite"></div></section>
+<section class="panel"><h3>🏦 הכסף שלך</h3><div class="actions"><button class="btn blue" onclick="saveMoney()">להפקיד 20% לחיסכון</button><button class="btn dark" onclick="withdraw()">למשוך חיסכון</button></div><p class="muted">חיסכון שומר כסף בצד. אפשר למשוך אותו בכל רגע.</p></section>
+<section class="panel"><h3>📈 שוק ההשקעות – בזמן אמת</h3><p class="muted">שווי ההשקעה משתנה אוטומטית. לא צריך ללחוץ כדי לקבל רווחים. כסף וירטואלי בלבד.</p><div class="mini"><div style="display:flex;justify-content:space-between;gap:8px"><b>📊 שווי תיק ההשקעות</b><b id="investment">₪0</b></div><div class="progressline"><div class="progressfill" id="marketBar" style="width:0%"></div></div><div class="muted" id="marketChange">השוק ממתין להשקעה הראשונה שלך.</div></div><div class="investgrid" style="margin-top:9px"><div class="mini"><b>📊 מניה יציבה</b><span class="muted">תנודות קטנות</span><button onclick="invest('steady')">להשקיע ₪50</button></div><div class="mini"><b>🚀 מניית צמיחה</b><span class="muted">תנודות גדולות</span><button onclick="invest('growth')">להשקיע ₪50</button></div></div></section>
+<section class="panel"><h3>🏪 העסקים שלך – הכנסה אוטומטית</h3><p class="muted">קנה עסק והלקוחות יגיעו לבד. הרווחים יתווספו אוטומטית לכסף שלך בכל שנייה!</p><div class="investgrid" id="businessGrid"></div><div class="muted" id="businessInfo">אין לך עסקים עדיין.</div><div class="muted" id="incomeInfo">הכנסה אוטומטית: ₪0 לשנייה</div></section>
+<div class="footer">כל הכסף וההשקעות במשחק הם וירטואליים בלבד. ההתקדמות נשמרת אוטומטית במכשיר ובדפדפן הזה.</div>
+</main>
+<div class="modal" id="stageModal"><div class="modalbox"><div style="font-size:58px">🚀🏙️</div><h2>ברוך הבא לשלב 2!</h2><p>השלמת 20,000 מדרגות! עכשיו מתחיל אתגר חדש של 40,000 מדרגות, עם עבודות ועסקים חדשים ויקרים יותר שמכניסים הרבה יותר כסף.</p><button class="btn" onclick="closeStage()">מתחילים שלב 2!</button></div></div>
+<div class="modal" id="winModal"><div class="modalbox"><div style="font-size:58px">🏆🎉</div><h2>הגעת לסוף!</h2><p>כל הכבוד! השלמת את כל 60,000 המדרגות בשני השלבים!</p><button class="btn" onclick="closeWin()">לחגוג ניצחון</button></div></div>
+
+<div id="creatorGate" class="modal">
+  <div class="modalbox">
+    <div style="font-size:34px">🔐</div>
+    <h2>כניסה לפאנל היוצר</h2>
+    <p class="muted">הזן את הקוד הסודי כדי לפתוח את כלי היוצר.</p>
+    <input id="creatorPin" inputmode="numeric" maxlength="4" placeholder="קוד בן 4 ספרות" style="width:100%;padding:14px;border-radius:12px;border:1px solid #64748b;background:#0f172a;color:white;font-size:20px;text-align:center;letter-spacing:8px">
+    <div id="creatorError" class="muted" style="color:#fda4af;min-height:22px;margin-top:8px"></div>
+    <div class="actions"><button class="btn" onclick="checkCreatorPin()">כניסה</button><button class="btn dark" onclick="closeCreatorGate()">ביטול</button></div>
+  </div>
+</div>
+<div id="creatorPanel" class="modal">
+  <div class="modalbox">
+    <div style="font-size:34px">👑</div>
+    <h2>פאנל היוצר</h2>
+    <p class="muted">כלי ניהול מיוחדים ליוצר המשחק.</p>
+    <div class="mini" style="margin:12px 0">
+      <b>💰 הוספת כסף</b>
+      <div class="actions">
+        <button class="btn" onclick="creatorAddCash(1000000)">+ מיליון ₪</button>
+        <button class="btn blue" onclick="creatorAddCash(10000000)">+ 10 מיליון ₪</button>
+      </div>
+    </div>
+    <div class="mini" style="margin:12px 0">
+      <b>♾️ כסף אינסופי</b>
+      <p id="infiniteStatus" class="muted">כבוי</p>
+      <button id="infiniteToggle" class="btn blue" onclick="toggleInfiniteMoney()">הפעל כסף אינסופי</button>
+    </div>
+    <div class="mini" style="margin:12px 0">
+      <b>🪜 דילוג למדרגה</b>
+      <input id="creatorLevel" type="number" min="1" max="60000" value="100" style="width:100%;padding:12px;border-radius:10px;border:1px solid #64748b;background:#0f172a;color:white;margin:8px 0">
+      <button class="btn" onclick="creatorSetLevel()">עבור למדרגה שבחרתי</button>
+    </div>
+    <div class="actions"><button class="btn dark" onclick="closeCreatorPanel()">סגירת פאנל</button></div>
+    <p class="muted" style="font-size:11px;margin-top:10px">הערה: זהו קוד גישה בסיסי בתוך משחק מקומי, לא מנגנון אבטחה שאי אפשר לעקוף.</p>
+  </div>
+</div>
+
+<script>
+const jobs=[['🧹','עוזר ניקיון','מתחילים בעבודה פשוטה.'],['🧽','עובד ניקיון בכיר','מקבל אחריות על משימות נוספות.'],['👷','מנהל צוות','מנהל עובדים ומחלק משימות.'],['🏬','מנהל סניף','אחראי על סניף של עסק.'],['🏪','בעל עסק קטן','מנהל עסק ראשון משלך.'],['🚀','יזם','מקים מיזמים ומפתח רעיונות.'],['⚖️','עורך דין','מייצג לקוחות ומנהל תיקים.'],['🏛️','שותף במשרד עורכי דין','מוביל צוות משפטי מצליח.'],['🏢','מנהל חברה','אחראי על עובדים ופעילות עסקית.'],['🌆','בעל חברה גדולה','בונה ומנהל חברה גדולה.']];
+let state={level:1,cash:0,savings:0,investments:0,businesses:0,businessProfit:0,holdings:{steady:0,growth:0},businessCounts:{cafe:0,restaurant:0,market:0,factory:0},infiniteMoney:false,cashBeforeInfinite:null,autoClimb:false};
+try{const saved=JSON.parse(localStorage.getItem('stairsWealthSave'));if(saved&&saved.level>=1&&saved.level<=60000)state={...state,...saved,autoClimb:!!saved.autoClimb,holdings:{steady:0,growth:0,...(saved.holdings||{})},businessCounts:{cafe:0,restaurant:0,market:0,factory:0,...(saved.businessCounts||{})},infiniteMoney:!!saved.infiniteMoney,cashBeforeInfinite:Number.isFinite(saved.cashBeforeInfinite)?saved.cashBeforeInfinite:null}}catch(e){}
+if(state.level===20000)state.level=20001;
+const $=id=>document.getElementById(id);const money=n=>'₪'+Math.floor(n).toLocaleString('he-IL');
+// מצב מקומי בלבד: אין התחברות ואין חיבור לשרת חיצוני.
+let currentUser=null;
+function persistCurrentUser(){ /* ההתקדמות נשמרת ב-localStorage בתוך update() */ }
+function creatorTransferMoney(){
+ $('transferMessage').textContent='העברת כסף בין שחקנים אינה זמינה במצב מקומי.';
+}
+
+const stageOneJobs=jobs;
+const stageTwoJobs=[['🏗️','מנהל פרויקטים','מנהל פרויקטים גדולים וצוותים רבים.'],['🚚','מנהל לוגיסטיקה','מתאם משלוחים ומרכזים לוגיסטיים.'],['🏨','בעל רשת מלונות','מנהל כמה מלונות מצליחים.'],['✈️','בעל חברת תעופה','מוביל פעילות תעופה גדולה.'],['🏦','יועץ פיננסי בכיר','מלווה חברות גדולות.'],['🧑‍💻','בעל חברת הייטק','מפתח ומנהל מוצרים דיגיטליים.'],['🏢','מנהל קבוצת חברות','אחראי על כמה חברות.'],['🌆','יזם נדל״ן גדול','מקים פרויקטים רחבי היקף.'],['🚢','בעל חברת ספנות','מנהל פעילות בינלאומית.'],['👑','מנכ״ל של חברה ענקית','הגעת לפסגת הקריירה בסוף המשחק!']];
+function currentStage(){return state.level>20000?2:1}
+function stageProgress(){return currentStage()===1?state.level:state.level-20000}
+function stageGoal(){return currentStage()===1?20000:40000}
+function jobForLevel(){const list=currentStage()===1?stageOneJobs:stageTwoJobs;const progress=stageProgress();let idx=Math.min(list.length-1,Math.floor((progress-1)/(stageGoal()/list.length)));return list[idx]}
+function nextCost(){const progress=stageProgress();const base=20+Math.pow(progress,1.12)*2.2;return Math.floor(base*(currentStage()===2?4:1))}
+function update(){
+ const stage=currentStage(),progress=stageProgress(),goal=stageGoal();
+ $('cash').textContent=money(state.cash);$('savings').textContent=money(state.savings);
+ $('level').textContent=progress.toLocaleString('he-IL')+' / '+goal.toLocaleString('he-IL');
+ $('percent').textContent=(progress/goal*100).toFixed(1)+'%';$('progress').style.width=(progress/goal*100)+'%';
+ $('levelName').textContent='שלב '+stage+' · מדרגה '+progress.toLocaleString('he-IL')+' – '+(stage===1?(progress<100?'הצעדים הראשונים':progress<400?'בונים הצלחה':progress<700?'עולים לגדולה':progress<19000?'מתקרבים לפסגה':'הישורת האחרונה'):'הדרך לאימפריה העסקית');
+ $('goal').textContent=stage===1?'היעד: להשלים 20,000 מדרגות כדי לפתוח את השלב הבא.':'שלב 2: היעד החדש הוא 40,000 מדרגות!';
+ let j=jobForLevel();$('jobIcon').textContent=j[0];$('jobName').textContent=j[1];$('jobDesc').textContent=j[2];
+ $('costText').textContent=state.level===60000?'הגעת לסוף המשחק!': 'צריך '+money(nextCost())+' כדי לעלות למדרגה הבאה.';
+ $('climbBtn').disabled=state.level===60000||state.cash<nextCost();
+ $('autoClimbBtn').textContent=state.autoClimb?'🤖 כבה עלייה אוטומטית':'🤖 הפעל עלייה אוטומטית';
+ $('autoClimbBtn').className=state.autoClimb?'btn secondary':'btn dark';
+ $('autoClimbInfo').textContent=state.autoClimb?(state.cash>5000000?'פעיל – מעל 5 מיליון: עד 5 מדרגות בשנייה!':'פעיל – מתחת ל־5 מיליון: מדרגה אחת בשנייה.'):'כבוי – אתה בוחר מתי לעלות מדרגה.';
+ $('investment').textContent=money(state.investments);$('marketBar').style.width=Math.min(100,state.investments/Math.max(100,state.investments*1.5)*100)+'%';
+ $('businessInfo').textContent=state.businesses?'בבעלותך '+state.businesses+' עסקים: '+businessSummary():'אין לך עסקים עדיין. קנה עסק והרווחים ייכנסו לבד!';
+ $('incomeInfo').textContent='הכנסה אוטומטית: '+money(incomePerSecond())+' לשנייה';
+ renderBusinessCards();
+ let stairs='';for(let i=0;i<12;i++){stairs+=`<div class="step" style="--w:${34+i*5}%"></div>`}$('stairs').innerHTML=stairs;
+ $('avatar').style.bottom=(24+Math.min(150,(progress%12)*12))+'px';$('avatar').setAttribute('aria-label','דמות במדרגה '+progress);
+ try{localStorage.setItem('stairsWealthSave',JSON.stringify(state));persistCurrentUser()}catch(e){}
+ if(state.level===60000)$('winModal').classList.add('show');
+}
+function say(t){$('notice').textContent=t}
+function toggleAutoClimb(){state.autoClimb=!state.autoClimb;update();say(state.autoClimb?'עלייה אוטומטית הופעלה! כשתצבור מספיק כסף תעלה מדרגה לבד.':'עלייה אוטומטית כובתה.');}
+function work(){if(state.level===60000)return;let base=12+Math.pow(stageProgress(),0.72)*5*(currentStage()===2?4:1);let pay=Math.floor(base+Math.random()*base*.45+state.businesses*(currentStage()===2?32:8));state.cash+=pay;if(state.businesses)state.businessProfit+=state.businesses*5;say('כל הכבוד! הרווחת '+money(pay)+' 💰');update()}
+function climb(isAuto=false){if(state.level===60000)return;let oldStage=currentStage();let cost=nextCost();if(state.cash<cost){if(!isAuto)say('חסר לך '+money(cost-state.cash)+' כדי לעלות. אפשר לעבוד או למשוך חיסכון.');return}state.cash-=cost;state.level++;if(oldStage===1&&state.level===20000){/* סיום 20,000 המדרגות הראשונות: שלב 2 מתחיל מיד במדרגה 1 מתוך 40,000. */state.level=20001;say(isAuto?'העלייה האוטומטית העבירה אותך לשלב 2! 🚀':'השלמת 20,000 מדרגות ופתחת את שלב 2! עכשיו מחכות לך 40,000 מדרגות חדשות 🚀');update();$('stageModal').classList.add('show');return}if(!isAuto)say('עלית מדרגה! ממשיכים לפסגה 🪜');update()}
+function saveMoney(){let amount=Math.floor(state.cash*.2);if(amount<1){say('אין מספיק כסף זמין להפקדה.');return}state.cash-=amount;state.savings+=amount;say('הפקדת '+money(amount)+' לחיסכון.');update()}
+function withdraw(){if(state.savings<1){say('אין כסף בחיסכון.');return}let amount=state.savings;state.cash+=amount;state.savings=0;say('משכת '+money(amount)+' לחיסכון הזמין.');update()}
+function invest(type){
+ if(state.cash<50){say('צריך לפחות ₪50 להשקעה.');return}
+ state.cash-=50;state.holdings[type]=(state.holdings[type]||0)+50;state.investments=state.holdings.steady+state.holdings.growth;
+ say('השקעת ₪50! מעכשיו שווי התיק יעלה או ירד אוטומטית 📈');update()
+}
+const businessTypesByStage={1:{cafe:{name:'בית קפה',icon:'☕',cost:250,income:3},restaurant:{name:'מסעדה',icon:'🍽️',cost:900,income:12},market:{name:'סופרמרקט',icon:'🛒',cost:3000,income:45},factory:{name:'מפעל',icon:'🏭',cost:12000,income:180}},2:{hotel:{name:'מלון יוקרה',icon:'🏨',cost:90000,income:1800},airport:{name:'חברת תעופה',icon:'✈️',cost:300000,income:6500},tech:{name:'חברת הייטק',icon:'💻',cost:850000,income:19000},shipping:{name:'חברת ספנות',icon:'🚢',cost:2500000,income:60000},tower:{name:'מגדל משרדים',icon:'🏙️',cost:8000000,income:200000}}};
+function activeBusinessTypes(){return businessTypesByStage[currentStage()]||businessTypesByStage[1]}
+function renderBusinessCards(){const grid=$('businessGrid');if(!grid)return;grid.innerHTML=Object.entries(activeBusinessTypes()).map(([type,b])=>{const count=state.businessCounts[type]||0;return `<div class="mini"><b>${b.icon} ${b.name}</b><span class="muted">עלות: ${money(b.cost)} · רווח: ${money(b.income)} לשנייה</span><button onclick="buyBusiness('${type}')">לקנות ${b.name}</button><button class="sell" id="sell-${type}" onclick="sellBusiness('${type}')" ${count<1?'disabled':''}>${count>0?'למכור אחד ('+count+')':'אין עסק למכירה'}</button></div>`}).join('')}
+function closeStage(){$('stageModal').classList.remove('show');say('בהצלחה בשלב 2! העסקים והעבודות החדשים מחכים לך.')}
+function buyBusiness(type){const b=activeBusinessTypes()[type];if(!b)return;if(state.cash<b.cost){say('צריך '+money(b.cost)+' כדי לקנות '+b.name+'.');return}state.cash-=b.cost;state.businessCounts[type]=(state.businessCounts[type]||0)+1;state.businesses=Object.values(state.businessCounts).reduce((a,v)=>a+v,0);say('מזל טוב! קנית '+b.name+' 🏪 מעכשיו הוא מרוויח כסף לבד!');update()}
+function sellBusiness(type){const b=activeBusinessTypes()[type];if(!b)return;const count=state.businessCounts[type]||0;if(count<1){say('אין לך '+b.name+' למכירה.');return}const salePrice=Math.floor(b.cost*.7);state.businessCounts[type]=count-1;state.businesses=Math.max(0,state.businesses-1);state.cash+=salePrice;say('מכרת '+b.name+' וקיבלת '+money(salePrice)+' לחשבון!');update()}
+function incomePerSecond(){return Object.entries(state.businessCounts).reduce((sum,[type,count])=>{const b=businessTypesByStage[1][type]||businessTypesByStage[2][type];return sum+(b?count*b.income:0)},0)}
+function businessSummary(){return Object.entries(state.businessCounts).filter(([type,count])=>count>0).map(([type,count])=>{const b=businessTypesByStage[1][type]||businessTypesByStage[2][type];return b?b.name+' × '+count:''}).filter(Boolean).join(' · ')}
+
+function openCreator(){
+  $('creatorPin').value='';$('creatorError').textContent='';
+  $('creatorGate').classList.add('show');
+  setTimeout(()=>$('creatorPin').focus(),100);
+}
+function closeCreatorGate(){ $('creatorGate').classList.remove('show'); }
+function checkCreatorPin(){
+  if($('creatorPin').value==='0351'){
+    closeCreatorGate();$('creatorPanel').classList.add('show');refreshCreatorPanel();
+  }else{
+    $('creatorError').textContent='הקוד שגוי. נסה שוב.';
+    $('creatorPin').value='';
+  }
+}
+function closeCreatorPanel(){ $('creatorPanel').classList.remove('show'); }
+function refreshCreatorPanel(){
+  $('infiniteStatus').textContent=state.infiniteMoney?'פעיל – הכסף מתמלא אוטומטית':'כבוי';
+  $('infiniteToggle').textContent=state.infiniteMoney?'כבה כסף אינסופי':'הפעל כסף אינסופי';
+}
+function creatorAddCash(amount){
+  state.cash+=amount;update();say('היוצר הוסיף '+money(amount)+' לחשבון! 👑');
+}
+function toggleInfiniteMoney(){
+  if(!state.infiniteMoney){
+    state.cashBeforeInfinite=state.cash;
+    state.infiniteMoney=true;
+    state.cash=999999999999;
+  }else{
+    state.infiniteMoney=false;
+    if(state.cashBeforeInfinite!==null)state.cash=state.cashBeforeInfinite;
+    state.cashBeforeInfinite=null;
+  }
+  refreshCreatorPanel();update();
+  say(state.infiniteMoney?'כסף אינסופי הופעל! ♾️':'כסף אינסופי כובה והכסף הקודם שלך הוחזר.');
+}
+function creatorSetLevel(){
+  const level=Math.max(1,Math.min(60000,Math.floor(Number($('creatorLevel').value)||1)));
+  state.level=level;update();say('הועברת למדרגה '+level+'! 🪜');
+}
+
+function gameTick(){
+ if(state.infiniteMoney)state.cash=999999999999;
+ const income=incomePerSecond();if(income>0)state.cash+=income;
+ if(state.autoClimb&&state.level<60000&&state.cash>=nextCost()){
+  // מעל 5 מיליון: עד 5 מדרגות בשנייה; מתחת לסכום הזה: מדרגה אחת בשנייה.
+  const fastMode=state.cash>5000000;
+  const climbsThisTick=fastMode?5:1;
+  for(let i=0;i<climbsThisTick&&state.level<60000&&state.cash>=nextCost();i++){
+   if(fastMode&&state.cash<=5000000)break;
+   const previousStage=currentStage();
+   climb(true);
+   if(currentStage()!==previousStage)break;
+  }
+ }
+ const before=state.investments, steady=state.holdings.steady||0, growth=state.holdings.growth||0;
+ state.holdings.steady=Math.max(0,steady*(1+(Math.random()-.48)*.006));
+ state.holdings.growth=Math.max(0,growth*(1+(Math.random()-.49)*.018));
+ state.investments=state.holdings.steady+state.holdings.growth;const diff=state.investments-before;
+ if(state.investments>0){$('marketChange').textContent=(diff>=0?'▲ ':'▼ ')+money(Math.abs(diff))+' בשנייה האחרונה · יציבה: '+money(state.holdings.steady)+' · צמיחה: '+money(state.holdings.growth);$('marketChange').style.color=diff>=0?'#6ee7b7':'#ff9aa9'}
+ update();
+}
+$('gameApp').style.display='block';
+$('playerIdentity').textContent='💾 שמירה במכשיר';
+update();
+setInterval(()=>gameTick(),1000);
+function closeWin(){$('winModal').classList.remove('show');say('אלוף! השלמת את שני השלבים ו-60,000 מדרגות!')}
+</script></body></html>
